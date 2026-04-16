@@ -7,42 +7,105 @@
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
-body{font-family:'Work Sans',sans-serif;background:#f9f9f9;color:#1a1c1c;margin:0;}
-h1,h2,h3,.headline{font-family:'Space Grotesk',sans-serif;}
-.orange{color:#FF8000;}
-.bg-orange{background:#FF8000;}
-.bg-dark-green{background:#2D5A4A;}
-.bg-mid-green{background:#346856;}
-.text-green{color:#346856;}
-.border-orange{border-color:#FF8000;}
+*{box-sizing:border-box;}
+body{font-family:'Work Sans',sans-serif;background:#f9f9f9;color:#1a1c1c;margin:0;overflow-x:hidden;}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;}
 .num{font-family:'Space Grotesk',sans-serif;font-weight:900;line-height:1;}
+
+/* LANG SWITCHER */
+.lang-bar{position:sticky;top:0;z-index:100;background:#1a1c1c;display:flex;justify-content:flex-end;align-items:center;padding:.6rem 2rem;gap:.5rem;}
+.lang-btn{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.5);padding:6px 16px;cursor:pointer;transition:all .2s ease;}
+.lang-btn.active{background:#FF8000;border-color:#FF8000;color:#fff;}
+.lang-btn:hover:not(.active){border-color:rgba(255,255,255,.6);color:#fff;}
+
+/* HERO */
+@keyframes heroFadeUp{from{opacity:0;transform:translateY(60px);}to{opacity:1;transform:translateY(0);}}
+@keyframes heroSubtitle{from{opacity:0;letter-spacing:.5em;}to{opacity:1;letter-spacing:.2em;}}
+@keyframes bgPulse{0%,100%{opacity:.06;}50%{opacity:.12;}}
+.hero-title{animation:heroFadeUp .9s cubic-bezier(.16,1,.3,1) .2s both;}
+.hero-sub{animation:heroSubtitle .8s cubic-bezier(.16,1,.3,1) .7s both;}
+.hero-caption{animation:heroFadeUp .6s ease .9s both;}
+.hero-bg{animation:bgPulse 4s ease-in-out infinite;}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-60px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(60px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+.reveal-scale{opacity:0;transform:scale(.92);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+.reveal-scale.visible{opacity:1;transform:scale(1);}
+.stagger>*{opacity:0;transform:translateY(40px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1);}
+.stagger.visible>*:nth-child(1){opacity:1;transform:translateY(0);transition-delay:.05s;}
+.stagger.visible>*:nth-child(2){opacity:1;transform:translateY(0);transition-delay:.15s;}
+.stagger.visible>*:nth-child(3){opacity:1;transform:translateY(0);transition-delay:.25s;}
+.stagger.visible>*:nth-child(4){opacity:1;transform:translateY(0);transition-delay:.35s;}
+.stagger.visible>*:nth-child(5){opacity:1;transform:translateY(0);transition-delay:.45s;}
+.stagger.visible>*:nth-child(6){opacity:1;transform:translateY(0);transition-delay:.55s;}
+.stagger.visible>*:nth-child(7){opacity:1;transform:translateY(0);transition-delay:.65s;}
+.border-reveal{border-left:4px solid transparent;transition:border-color .6s ease .3s;}
+.border-reveal.visible{border-left-color:#FF8000;}
+.quote-reveal{border-left:3px solid transparent;transition:border-color .5s ease .5s,background .3s ease;}
+.quote-reveal.visible{border-left-color:#FF8000;}
+.quote-reveal:hover{background:#e8e8e8;}
+.sec-num{transition:opacity .6s ease,transform .6s ease;opacity:0;transform:scale(.8);}
+.sec-num.visible{opacity:.25;transform:scale(1);}
+.dark-num{opacity:0;transition:opacity .6s ease;}
+.dark-num.visible{opacity:1;}
+.index-item{opacity:0;transform:translateX(-20px);transition:opacity .5s ease,transform .5s ease;}
+.index-item.visible{opacity:1;transform:translateX(0);}
+
+/* CARDS */
+.stat-card{transition:transform .25s ease,box-shadow .25s ease;}
+.stat-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,.1);}
+.insight-card{transition:transform .25s ease;}
+.insight-card:hover{transform:translateY(-4px);}
+
+/* LANG CONTENT */
+[data-lang]{display:none;}
 </style>
 </head>
 <body>
 
+<!-- LANG SWITCHER -->
+<div class="lang-bar">
+  <span style="font-size:.65rem;color:rgba(255,255,255,.35);font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-right:.5rem;">Idioma:</span>
+  <button class="lang-btn active" onclick="setLang('pt')">🇧🇷 PT-BR</button>
+  <button class="lang-btn" onclick="setLang('es')">🇦🇷 ES-AR</button>
+</div>
+
 <!-- HERO -->
 <header style="background:#FF8000;min-height:700px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden;">
-  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:.08;">
-    <span style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:40vw;color:#fff;select:none;line-height:1;">TR</span>
+  <div class="hero-bg" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
+    <span style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:40vw;color:#fff;line-height:1;">TR</span>
   </div>
   <div style="position:relative;z-index:1;">
-    <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:clamp(80px,18vw,200px);line-height:.82;letter-spacing:-.05em;color:#fff;text-transform:lowercase;margin:0 0 1.5rem;">growth<br/>news</h1>
-    <p style="font-family:'Space Grotesk',sans-serif;font-weight:300;font-size:clamp(1rem,2.5vw,1.6rem);letter-spacing:.2em;text-transform:uppercase;color:#fff;margin:0;">Abril 2026 · Semana 1</p>
-    <p style="font-family:'Work Sans',sans-serif;font-weight:400;font-size:1rem;color:rgba(255,255,255,.7);margin:.8rem 0 0;letter-spacing:.05em;">Curadoria com dados de McKinsey, Gartner, Accenture e mais</p>
+    <h1 class="hero-title" style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:clamp(80px,18vw,200px);line-height:.82;letter-spacing:-.05em;color:#fff;text-transform:lowercase;margin:0 0 1.5rem;">growth<br/>news</h1>
+    <p class="hero-sub" style="font-family:'Space Grotesk',sans-serif;font-weight:300;font-size:clamp(1rem,2.5vw,1.6rem);text-transform:uppercase;color:#fff;margin:0;">
+      <span data-lang="pt">Abril 2026 · Semana 1</span>
+      <span data-lang="es">Abril 2026 · Semana 1</span>
+    </p>
+    <p class="hero-caption" style="font-family:'Work Sans',sans-serif;font-weight:400;font-size:1rem;color:rgba(255,255,255,.7);margin:.8rem 0 0;letter-spacing:.05em;">
+      <span data-lang="pt">Curadoria com dados de McKinsey, Gartner, Accenture e mais</span>
+      <span data-lang="es">Curación con datos de McKinsey, Gartner, Accenture y más</span>
+    </p>
   </div>
 </header>
 
 <!-- INDEX STRIP -->
 <div style="background:#1a1c1c;padding:2rem 3rem;">
   <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;">
-    <div style="font-family:'Space Grotesk',sans-serif;color:rgba(255,255,255,.4);font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;margin-bottom:.5rem;grid-column:1/-1;">Nesta Edição</div>
-    <div style="color:rgba(255,255,255,.7);font-size:.8rem;">→ <span style="color:#FF8000;font-weight:700;">01</span> Estado da IA no Marketing B2B</div>
-    <div style="color:rgba(255,255,255,.7);font-size:.8rem;">→ <span style="color:#FF8000;font-weight:700;">02</span> Agentic AI: de piloto a produção</div>
-    <div style="color:rgba(255,255,255,.7);font-size:.8rem;">→ <span style="color:#FF8000;font-weight:700;">03</span> Geração de demanda em 2026</div>
-    <div style="color:rgba(255,255,255,.7);font-size:.8rem;">→ <span style="color:#FF8000;font-weight:700;">04</span> O comprador B2B mudou</div>
-    <div style="color:rgba(255,255,255,.7);font-size:.8rem;">→ <span style="color:#FF8000;font-weight:700;">05</span> Thomson Reuters: CoCounsel 1M</div>
-    <div style="color:rgba(255,255,255,.7);font-size:.8rem;">→ <span style="color:#FF8000;font-weight:700;">06</span> O risco dos dados fragmentados</div>
-    <div style="color:rgba(255,255,255,.7);font-size:.8rem;">→ <span style="color:#FF8000;font-weight:700;">07</span> Insights rápidos para aplicar</div>
+    <div class="index-item" style="font-family:'Space Grotesk',sans-serif;color:rgba(255,255,255,.4);font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;grid-column:1/-1;">
+      <span data-lang="pt">Nesta Edição</span><span data-lang="es">En Esta Edición</span>
+    </div>
+    <div class="index-item" style="color:rgba(255,255,255,.7);font-size:.8rem;">→ <span style="color:#FF8000;font-weight:700;">01</span> <span data-lang="pt">Estado da IA no Marketing B2B</span><span data-lang="es">Estado de la IA en el Marketing B2B</span></div>
+    <div class="index-item" style="color:rgba(255,255,255,.7);font-size:.8rem;">→ <span style="color:#FF8000;font-weight:700;">02</span> <span data-lang="pt">Agentic AI: de piloto a produção</span><span data-lang="es">Agentic AI: del piloto a la producción</span></div>
+    <div class="index-item" style="color:rgba(255,255,255,.7);font-size:.8rem;">→ <span style="color:#FF8000;font-weight:700;">03</span> <span data-lang="pt">Geração de demanda em 2026</span><span data-lang="es">Generación de demanda en 2026</span></div>
+    <div class="index-item" style="color:rgba(255,255,255,.7);font-size:.8rem;">→ <span style="color:#FF8000;font-weight:700;">04</span> <span data-lang="pt">O comprador B2B mudou</span><span data-lang="es">El comprador B2B cambió</span></div>
+    <div class="index-item" style="color:rgba(255,255,255,.7);font-size:.8rem;">→ <span style="color:#FF8000;font-weight:700;">05</span> <span data-lang="pt">Thomson Reuters: CoCounsel 1M</span><span data-lang="es">Thomson Reuters: CoCounsel 1M</span></div>
+    <div class="index-item" style="color:rgba(255,255,255,.7);font-size:.8rem;">→ <span style="color:#FF8000;font-weight:700;">06</span> <span data-lang="pt">O risco dos dados fragmentados</span><span data-lang="es">El riesgo de los datos fragmentados</span></div>
+    <div class="index-item" style="color:rgba(255,255,255,.7);font-size:.8rem;">→ <span style="color:#FF8000;font-weight:700;">07</span> <span data-lang="pt">Insights rápidos para aplicar</span><span data-lang="es">Insights rápidos para aplicar</span></div>
   </div>
 </div>
 
@@ -51,35 +114,59 @@ h1,h2,h3,.headline{font-family:'Space Grotesk',sans-serif;}
 <!-- 01 -->
 <section style="margin-bottom:8rem;display:grid;grid-template-columns:auto 1fr;gap:0;">
   <div style="padding-right:2rem;padding-top:.5rem;">
-    <span class="num" style="font-size:6rem;color:#FF8000;opacity:.25;">01</span>
+    <span class="num sec-num" style="font-size:6rem;color:#FF8000;">01</span>
   </div>
-  <div style="border-left:4px solid #FF8000;padding-left:2.5rem;">
-    <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin:0 0 2.5rem;">O ESTADO DA IA<br/>NO MARKETING B2B</h2>
+  <div class="border-reveal reveal" style="padding-left:2.5rem;">
+    <h2 class="reveal" style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin:0 0 2.5rem;">
+      <span data-lang="pt">O ESTADO DA IA<br/>NO MARKETING B2B</span>
+      <span data-lang="es">EL ESTADO DE LA IA<br/>EN EL MARKETING B2B</span>
+    </h2>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;">
-      <div>
-        <p style="font-size:1.2rem;font-weight:300;line-height:1.7;color:#574235;margin:0 0 1.5rem;">A adoção de IA no marketing B2B deixou de ser tendência e virou <strong style="color:#1a1c1c;">baseline</strong>. Os dados do Demand Gen Report 2026 B2B Trends mostram adoção quase universal — mas com execução ainda imatura.</p>
-        <p style="font-size:1.1rem;font-weight:300;line-height:1.7;color:#574235;margin:0 0 1.5rem;">A <strong>Accenture</strong> reforça o argumento: empresas com processos liderados por IA entregam <span style="color:#FF8000;font-weight:700;">2,5x mais crescimento de receita</span> e 2,4x mais produtividade em comparação com pares.</p>
-        <blockquote style="background:#f3f3f3;padding:2rem;margin:0;border:none;">
-          <p style="font-style:italic;font-size:1rem;line-height:1.7;margin:0 0 1rem;">"94% das organizações de marketing europeias ainda não atingiram maturidade em gen AI — mas os 6% que chegaram lá reportam ganhos de eficiência de 22%, com projeção de 28% em breve."</p>
+      <div class="reveal-left">
+        <p style="font-size:1.2rem;font-weight:300;line-height:1.7;color:#574235;margin:0 0 1.5rem;">
+          <span data-lang="pt">A adoção de IA no marketing B2B deixou de ser tendência e virou <strong style="color:#1a1c1c;">baseline</strong>. Os dados do Demand Gen Report 2026 mostram adoção quase universal — mas com execução ainda imatura.</span>
+          <span data-lang="es">La adopción de IA en el marketing B2B dejó de ser tendencia y se convirtió en <strong style="color:#1a1c1c;">baseline</strong>. Los datos del Demand Gen Report 2026 muestran adopción casi universal — pero con ejecución todavía inmadura.</span>
+        </p>
+        <p style="font-size:1.1rem;font-weight:300;line-height:1.7;color:#574235;margin:0 0 1.5rem;">
+          <span data-lang="pt">A <strong>Accenture</strong> reforça o argumento: empresas com processos liderados por IA entregam <span style="color:#FF8000;font-weight:700;">2,5x mais crescimento de receita</span> e 2,4x mais produtividade em comparação com pares.</span>
+          <span data-lang="es">La <strong>Accenture</strong> refuerza el argumento: empresas con procesos liderados por IA logran <span style="color:#FF8000;font-weight:700;">2,5 veces más crecimiento de ingresos</span> y 2,4 veces más productividad en comparación con sus pares.</span>
+        </p>
+        <blockquote class="quote-reveal" style="background:#f3f3f3;padding:2rem;margin:0;">
+          <p style="font-style:italic;font-size:1rem;line-height:1.7;margin:0 0 1rem;">
+            <span data-lang="pt">"94% das organizações de marketing europeias ainda não atingiram maturidade em gen AI — mas os 6% que chegaram lá reportam ganhos de eficiência de 22%, com projeção de 28% em breve."</span>
+            <span data-lang="es">"El 94% de las organizaciones de marketing europeas todavía no alcanzaron madurez en gen AI — pero el 6% que lo logró reporta ganancias de eficiencia del 22%, con proyección del 28% en breve."</span>
+          </p>
           <cite style="font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;color:#346856;">— McKinsey, State of Marketing Europe 2026</cite>
         </blockquote>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;align-content:start;">
-        <div style="background:#fff;padding:1.8rem;border:1px solid #e8e8e8;">
-          <span class="num" style="font-size:3.2rem;color:#FF8000;display:block;margin-bottom:.4rem;">96%</span>
-          <p style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#574235;margin:0;">Dos marketers B2B já usam IA nas suas funções</p>
+      <div class="stagger reveal-right" style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;align-content:start;">
+        <div class="stat-card" style="background:#fff;padding:1.8rem;border:1px solid #e8e8e8;">
+          <span class="num counter-num" data-target="96" data-suffix="%" style="font-size:3.2rem;color:#FF8000;display:block;margin-bottom:.4rem;">0%</span>
+          <p style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#574235;margin:0;">
+            <span data-lang="pt">Dos marketers B2B já usam IA nas suas funções</span>
+            <span data-lang="es">De los marketers B2B ya usan IA en sus funciones</span>
+          </p>
         </div>
-        <div style="background:#346856;padding:1.8rem;">
-          <span class="num" style="font-size:3.2rem;color:#fff;display:block;margin-bottom:.4rem;">47%</span>
-          <p style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.75);margin:0;">Apontam IA como tendência nº 1 que os entusiasma</p>
+        <div class="stat-card" style="background:#346856;padding:1.8rem;">
+          <span class="num counter-num" data-target="47" data-suffix="%" style="font-size:3.2rem;color:#fff;display:block;margin-bottom:.4rem;">0%</span>
+          <p style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.75);margin:0;">
+            <span data-lang="pt">Apontam IA como tendência nº 1 que os entusiasma</span>
+            <span data-lang="es">Señalan la IA como la tendencia nº 1 que los entusiasma</span>
+          </p>
         </div>
-        <div style="background:#eeeeee;padding:1.8rem;">
-          <span class="num" style="font-size:3.2rem;color:#1a1c1c;display:block;margin-bottom:.4rem;">45%</span>
-          <p style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#574235;margin:0;">Veem eficiência operacional como principal benefício</p>
+        <div class="stat-card" style="background:#eeeeee;padding:1.8rem;">
+          <span class="num counter-num" data-target="45" data-suffix="%" style="font-size:3.2rem;color:#1a1c1c;display:block;margin-bottom:.4rem;">0%</span>
+          <p style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#574235;margin:0;">
+            <span data-lang="pt">Veem eficiência operacional como principal benefício</span>
+            <span data-lang="es">Ven la eficiencia operativa como el principal beneficio</span>
+          </p>
         </div>
-        <div style="background:#FF8000;padding:1.8rem;">
-          <span class="num" style="font-size:3.2rem;color:#fff;display:block;margin-bottom:.4rem;">23%</span>
-          <p style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.85);margin:0;">Usam IA especificamente para personalização de campanhas</p>
+        <div class="stat-card" style="background:#FF8000;padding:1.8rem;">
+          <span class="num counter-num" data-target="23" data-suffix="%" style="font-size:3.2rem;color:#fff;display:block;margin-bottom:.4rem;">0%</span>
+          <p style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.85);margin:0;">
+            <span data-lang="pt">Usam IA para personalização de campanhas</span>
+            <span data-lang="es">Usan IA para personalización de campañas</span>
+          </p>
         </div>
       </div>
     </div>
@@ -88,31 +175,46 @@ h1,h2,h3,.headline{font-family:'Space Grotesk',sans-serif;}
 
 <!-- 02 -->
 <section style="margin-bottom:8rem;">
-  <div style="display:flex;align-items:baseline;gap:1rem;margin-bottom:3rem;">
-    <span class="num" style="font-size:6rem;color:#FF8000;opacity:.25;">02</span>
+  <div class="reveal" style="display:flex;align-items:baseline;gap:1rem;margin-bottom:3rem;">
+    <span class="num sec-num" style="font-size:6rem;color:#FF8000;">02</span>
     <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:clamp(2.5rem,7vw,5.5rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin:0;">AGENTIC AI</h2>
   </div>
-  <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:.75rem;">
-    <div style="background:#fff;border:1px solid #e8e8e8;padding:2.5rem;">
-      <p style="font-size:1.15rem;font-weight:300;line-height:1.7;color:#574235;margin:0 0 1.5rem;">O maior salto de 2026 não foi o uso de IA, mas sua autonomia. A agentic AI — agentes que encadeiam tarefas, tomam decisões e executam fluxos <em>end-to-end</em> sem supervisão constante — saiu dos laboratórios e entrou na linha de produção.</p>
-      <p style="font-size:1.1rem;font-weight:300;line-height:1.7;color:#574235;margin:0 0 2rem;"><strong>Gartner:</strong> Até 2028, 60% das marcas usarão agentic AI para entregar interações personalizadas 1:1 em escala. Na prática: agentes autônomos já executam prospecção, qualificação de leads, personalização de outreach e monitoramento de pipeline sem intervenção manual.</p>
+  <div class="stagger" style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:.75rem;">
+    <div class="stat-card reveal-left" style="background:#fff;border:1px solid #e8e8e8;padding:2.5rem;">
+      <p style="font-size:1.15rem;font-weight:300;line-height:1.7;color:#574235;margin:0 0 1.5rem;">
+        <span data-lang="pt">O maior salto de 2026 não foi o uso de IA, mas sua autonomia. A agentic AI — agentes que encadeiam tarefas e executam fluxos <em>end-to-end</em> sem supervisão constante — saiu dos laboratórios e entrou na linha de produção.</span>
+        <span data-lang="es">El mayor salto de 2026 no fue el uso de IA, sino su autonomía. La agentic AI — agentes que encadenan tareas y ejecutan flujos <em>end-to-end</em> sin supervisión constante — salió de los laboratorios y entró en la línea de producción.</span>
+      </p>
+      <p style="font-size:1.1rem;font-weight:300;line-height:1.7;color:#574235;margin:0 0 2rem;">
+        <span data-lang="pt"><strong>Gartner:</strong> Até 2028, 60% das marcas usarão agentic AI para entregar interações personalizadas 1:1 em escala.</span>
+        <span data-lang="es"><strong>Gartner:</strong> Para 2028, el 60% de las marcas usarán agentic AI para entregar interacciones personalizadas 1:1 a escala.</span>
+      </p>
       <div style="background:#f3f3f3;padding:2rem;text-align:center;">
         <span class="num" style="font-size:4rem;color:#FF8000;display:block;">US$ 15T</span>
-        <span style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#574235;">Gastos B2B passando por agentes de IA até 2028</span>
+        <span style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#574235;">
+          <span data-lang="pt">Gastos B2B via agentes de IA até 2028</span>
+          <span data-lang="es">Gastos B2B vía agentes de IA para 2028</span>
+        </span>
       </div>
     </div>
-    <div style="background:#346856;padding:2.5rem;display:flex;flex-direction:column;justify-content:space-between;">
+    <div class="stat-card reveal-scale" style="background:#346856;padding:2.5rem;display:flex;flex-direction:column;justify-content:space-between;">
       <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:rgba(255,255,255,.5);">Growth Stat</span>
       <div>
-        <span class="num" style="font-size:5rem;color:#fff;display:block;margin-bottom:.5rem;">57%</span>
-        <p style="font-size:.95rem;color:rgba(255,255,255,.8);font-weight:300;margin:0;line-height:1.6;">Das empresas já têm agentes de IA em produção (G2 Agentic AI Research)</p>
+        <span class="num counter-num" data-target="57" data-suffix="%" style="font-size:5rem;color:#fff;display:block;margin-bottom:.5rem;">0%</span>
+        <p style="font-size:.95rem;color:rgba(255,255,255,.8);font-weight:300;margin:0;line-height:1.6;">
+          <span data-lang="pt">Das empresas já têm agentes de IA em produção</span>
+          <span data-lang="es">De las empresas ya tienen agentes de IA en producción</span>
+        </p>
       </div>
     </div>
-    <div style="background:#eeeeee;padding:2.5rem;display:flex;flex-direction:column;justify-content:space-between;">
+    <div class="stat-card reveal-right" style="background:#eeeeee;padding:2.5rem;display:flex;flex-direction:column;justify-content:space-between;">
       <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:#346856;">Market Outlook</span>
       <div>
-        <span class="num" style="font-size:5rem;color:#1a1c1c;display:block;margin-bottom:.5rem;">90%</span>
-        <p style="font-size:.95rem;color:#574235;font-weight:300;margin:0;line-height:1.6;">Das compras B2B serão intermediadas por agentes de IA até 2028</p>
+        <span class="num counter-num" data-target="90" data-suffix="%" style="font-size:5rem;color:#1a1c1c;display:block;margin-bottom:.5rem;">0%</span>
+        <p style="font-size:.95rem;color:#574235;font-weight:300;margin:0;line-height:1.6;">
+          <span data-lang="pt">Das compras B2B intermediadas por agentes até 2028</span>
+          <span data-lang="es">De las compras B2B intermediadas por agentes para 2028</span>
+        </p>
       </div>
     </div>
   </div>
@@ -120,52 +222,90 @@ h1,h2,h3,.headline{font-family:'Space Grotesk',sans-serif;}
 
 <!-- 03 -->
 <section style="margin-bottom:8rem;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;">
-  <div style="position:relative;">
-    <div style="position:absolute;top:-3rem;left:-2rem;font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:10rem;color:#FF8000;opacity:.07;line-height:1;pointer-events:none;z-index:0;">03</div>
+  <div class="reveal-left" style="position:relative;">
+    <div style="position:absolute;top:-3rem;left:-2rem;font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:10rem;color:#FF8000;opacity:.07;line-height:1;pointer-events:none;">03</div>
     <div style="position:relative;z-index:1;">
-      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:clamp(2.5rem,5vw,4.5rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin:0 0 2rem;">GERAÇÃO DE <span style="color:#FF8000;">DEMANDA</span><br/>EM 2026</h2>
-      <p style="font-size:1.1rem;font-weight:300;line-height:1.7;color:#574235;margin:0 0 1.2rem;">O MQL morreu — não dramaticamente, mas funcionalmente. As equipes vencedoras migraram de geração de volume para geração de pipeline qualificado.</p>
-      <p style="font-size:1.1rem;font-weight:300;line-height:1.7;color:#574235;margin:0 0 1.2rem;"><strong style="color:#346856;">Signal Layering</strong> substitui o lead scoring tradicional: dados de intenção de 1ª, 2ª e 3ª partes — incluindo sinais "dark" de comunidades privadas e Slack — criam um Account-Level Opportunity Score que aciona outreach somente quando o comitê de compras demonstra interesse coletivo.</p>
-      <p style="font-size:1.1rem;font-weight:300;line-height:1.7;color:#574235;margin:0;"><strong style="color:#1a1c1c;">Buying Group Syndication</strong> substitui o targeting individual. Deals B2B hoje envolvem em média 10+ stakeholders. A nova abordagem identifica cada persona do deal e entrega conteúdo específico por papel simultaneamente.</p>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:clamp(2.5rem,5vw,4.5rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin:0 0 2rem;">
+        <span data-lang="pt">GERAÇÃO DE <span style="color:#FF8000;">DEMANDA</span><br/>EM 2026</span>
+        <span data-lang="es">GENERACIÓN DE <span style="color:#FF8000;">DEMANDA</span><br/>EN 2026</span>
+      </h2>
+      <p style="font-size:1.1rem;font-weight:300;line-height:1.7;color:#574235;margin:0 0 1.2rem;">
+        <span data-lang="pt">O MQL morreu — não dramaticamente, mas funcionalmente. As equipes vencedoras migraram de geração de volume para pipeline qualificado.</span>
+        <span data-lang="es">El MQL murió — no dramáticamente, sino funcionalmente. Los equipos ganadores migraron de generación de volumen a pipeline calificado.</span>
+      </p>
+      <p style="font-size:1.1rem;font-weight:300;line-height:1.7;color:#574235;margin:0 0 1.2rem;">
+        <span data-lang="pt"><strong style="color:#346856;">Signal Layering</strong> substitui o lead scoring tradicional: dados de intenção de 1ª, 2ª e 3ª partes criam um Account-Level Opportunity Score que aciona outreach somente quando o comitê de compras demonstra interesse coletivo.</span>
+        <span data-lang="es"><strong style="color:#346856;">Signal Layering</strong> reemplaza el lead scoring tradicional: datos de intención de 1ª, 2ª y 3ª partes crean un Account-Level Opportunity Score que activa el outreach solo cuando el comité de compras demuestra interés colectivo.</span>
+      </p>
+      <p style="font-size:1.1rem;font-weight:300;line-height:1.7;color:#574235;margin:0;">
+        <span data-lang="pt"><strong>Buying Group Syndication</strong> substitui o targeting individual. Deals B2B envolvem em média 10+ stakeholders com conteúdo específico por papel.</span>
+        <span data-lang="es"><strong>Buying Group Syndication</strong> reemplaza el targeting individual. Los deals B2B involucran en promedio 10+ stakeholders con contenido específico por rol.</span>
+      </p>
     </div>
   </div>
-  <div style="background:#346856;position:relative;min-height:500px;display:flex;flex-direction:column;justify-content:flex-end;">
+  <div class="reveal-right" style="background:#346856;position:relative;min-height:500px;display:flex;flex-direction:column;justify-content:flex-end;">
     <div style="padding:3rem;background:#fff;margin:2rem;">
       <p style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:#FF8000;margin:0 0 .5rem;">Trend Report</p>
-      <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:1.6rem;letter-spacing:-.04em;text-transform:uppercase;margin:0 0 1rem;">Sinal sobre Ruído</h4>
-      <p style="color:#574235;font-size:.95rem;font-weight:300;line-height:1.6;margin:0;">Equipes que resolveram o gap volume vs. qualidade geram <strong style="color:#FF8000;">50% mais leads</strong> com <strong>33% menos custo</strong>.</p>
+      <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:1.6rem;letter-spacing:-.04em;text-transform:uppercase;margin:0 0 1rem;">
+        <span data-lang="pt">Sinal sobre Ruído</span>
+        <span data-lang="es">Señal sobre Ruido</span>
+      </h4>
+      <p style="color:#574235;font-size:.95rem;font-weight:300;line-height:1.6;margin:0;">
+        <span data-lang="pt">Equipes que resolveram o gap volume vs. qualidade geram <strong style="color:#FF8000;">50% mais leads</strong> com <strong>33% menos custo</strong>.</span>
+        <span data-lang="es">Los equipos que resolvieron el gap volumen vs. calidad generan <strong style="color:#FF8000;">50% más leads</strong> con <strong>33% menos costo</strong>.</span>
+      </p>
     </div>
     <div style="position:absolute;top:2rem;left:2rem;">
-      <span class="num" style="font-size:1.5rem;color:rgba(255,255,255,.3);">87%</span>
-      <p style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin:.3rem 0 0;">Dos marketers B2B dizem que demand gen é prioridade nº 1</p>
+      <span class="num counter-num" data-target="87" data-suffix="%" style="font-size:1.5rem;color:rgba(255,255,255,.4);">0%</span>
+      <p style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin:.3rem 0 0;">
+        <span data-lang="pt">Demand gen é prioridade nº 1</span>
+        <span data-lang="es">Demand gen es prioridad nº 1</span>
+      </p>
     </div>
   </div>
 </section>
 
 <!-- 04 -->
-<section style="margin-bottom:8rem;background:#fff;border:1px solid #e8e8e8;padding:4rem;position:relative;overflow:hidden;">
-  <div style="position:absolute;top:0;right:0;width:4px;height:100%;background:#FF8000;"></div>
-  <div style="max-width:900px;margin:0 auto;text-align:center;">
-    <span style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:#FF8000;">Capítulo 04</span>
-    <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin:1rem 0 2rem;">O COMPRADOR B2B MUDOU</h2>
-    <p style="font-size:1.2rem;font-weight:300;line-height:1.7;color:#574235;margin:0 0 1.5rem;">Apenas <strong style="color:#346856;">5% do seu mercado</strong> está pronto para comprar hoje. Os outros 95% estão em fase de educação ou indiferença. E <strong>80% dos compradores</strong> já chegam ao processo com um fornecedor em mente — antes de qualquer contato com um rep humano.</p>
-    <p style="font-size:1.1rem;font-weight:300;line-height:1.7;color:#574235;margin:0 0 2.5rem;">O Gartner alerta para uma virada: até 2030, 75% dos compradores B2B preferirão interações que priorizem o humano sobre a IA em transações complexas. A equação ideal: <strong>IA nas etapas iniciais, humano nos momentos de decisão</strong>.</p>
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:3rem;padding-top:2.5rem;border-top:1px solid #e8e8e8;">
-      <div style="text-align:left;">
-        <span class="num" style="font-size:2.8rem;color:#FF8000;display:block;">5%</span>
-        <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#574235;opacity:.6;">In-Market agora</span>
-      </div>
-      <div style="text-align:left;">
-        <span class="num" style="font-size:2.8rem;color:#346856;display:block;">95%</span>
-        <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#574235;opacity:.6;">Out-of-Market</span>
-      </div>
-      <div style="text-align:left;">
-        <span class="num" style="font-size:2.8rem;color:#1a1c1c;display:block;">80%</span>
-        <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#574235;opacity:.6;">Dark Journey</span>
-      </div>
-      <div style="text-align:left;">
-        <span class="num" style="font-size:2.8rem;color:#FF8000;display:block;">67%</span>
-        <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#574235;opacity:.6;">Preferem jornada sem rep humano</span>
+<section style="margin-bottom:8rem;">
+  <div class="reveal-scale" style="background:#fff;border:1px solid #e8e8e8;padding:4rem;position:relative;overflow:hidden;">
+    <div style="position:absolute;top:0;right:0;width:4px;height:100%;background:#FF8000;"></div>
+    <div style="max-width:900px;margin:0 auto;text-align:center;">
+      <span style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:#FF8000;">
+        <span data-lang="pt">Capítulo 04</span><span data-lang="es">Capítulo 04</span>
+      </span>
+      <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin:1rem 0 2rem;">
+        <span data-lang="pt">O COMPRADOR B2B MUDOU</span>
+        <span data-lang="es">EL COMPRADOR B2B CAMBIÓ</span>
+      </h2>
+      <p style="font-size:1.2rem;font-weight:300;line-height:1.7;color:#574235;margin:0 0 1.5rem;">
+        <span data-lang="pt">Apenas <strong style="color:#346856;">5% do seu mercado</strong> está pronto para comprar hoje. Os outros 95% estão em fase de educação. E <strong>80% dos compradores</strong> já chegam com um fornecedor em mente — antes de qualquer contato humano.</span>
+        <span data-lang="es">Solo <strong style="color:#346856;">el 5% de tu mercado</strong> está listo para comprar hoy. El otro 95% está en fase de educación. Y <strong>el 80% de los compradores</strong> llega con un proveedor en mente — antes de cualquier contacto humano.</span>
+      </p>
+      <p style="font-size:1.1rem;font-weight:300;line-height:1.7;color:#574235;margin:0 0 2.5rem;">
+        <span data-lang="pt">O Gartner alerta: até 2030, 75% dos compradores B2B preferirão interações humanas em transações complexas. A equação: <strong>IA nas etapas iniciais, humano nos momentos de decisão</strong>.</span>
+        <span data-lang="es">Gartner advierte: para 2030, el 75% de los compradores B2B preferirán interacciones humanas en transacciones complejas. La ecuación: <strong>IA en las etapas iniciales, humano en los momentos de decisión</strong>.</span>
+      </p>
+      <div class="stagger" style="display:flex;flex-wrap:wrap;justify-content:center;gap:3rem;padding-top:2.5rem;border-top:1px solid #e8e8e8;">
+        <div style="text-align:left;">
+          <span class="num counter-num" data-target="5" data-suffix="%" style="font-size:2.8rem;color:#FF8000;display:block;">0%</span>
+          <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#574235;opacity:.6;">
+            <span data-lang="pt">In-Market agora</span><span data-lang="es">In-Market ahora</span>
+          </span>
+        </div>
+        <div style="text-align:left;">
+          <span class="num counter-num" data-target="95" data-suffix="%" style="font-size:2.8rem;color:#346856;display:block;">0%</span>
+          <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#574235;opacity:.6;">Out-of-Market</span>
+        </div>
+        <div style="text-align:left;">
+          <span class="num counter-num" data-target="80" data-suffix="%" style="font-size:2.8rem;color:#1a1c1c;display:block;">0%</span>
+          <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#574235;opacity:.6;">Dark Journey</span>
+        </div>
+        <div style="text-align:left;">
+          <span class="num counter-num" data-target="67" data-suffix="%" style="font-size:2.8rem;color:#FF8000;display:block;">0%</span>
+          <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#574235;opacity:.6;">
+            <span data-lang="pt">Preferem jornada sem rep humano</span><span data-lang="es">Prefieren journey sin rep humano</span>
+          </span>
+        </div>
       </div>
     </div>
   </div>
@@ -173,92 +313,161 @@ h1,h2,h3,.headline{font-family:'Space Grotesk',sans-serif;}
 
 <!-- 05 -->
 <section style="margin-bottom:8rem;display:grid;grid-template-columns:5fr 7fr;gap:0;">
-  <div style="background:#2D5A4A;padding:3.5rem;display:flex;flex-direction:column;justify-content:center;color:#fff;">
+  <div class="reveal-left" style="background:#2D5A4A;padding:3.5rem;display:flex;flex-direction:column;justify-content:center;color:#fff;">
     <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.4em;color:rgba(255,255,255,.45);margin-bottom:1.5rem;display:block;">Case Study / AI Pioneer</span>
-    <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:clamp(1.8rem,3.5vw,3rem);line-height:1;letter-spacing:-.04em;text-transform:uppercase;margin:0 0 2rem;">THOMSON REUTERS NA VANGUARDA: COCOUNSEL</h2>
-    <p style="font-size:1rem;font-weight:300;line-height:1.7;color:rgba(255,255,255,.75);margin:0 0 2rem;">Liderando a revolução da IA profissional para jurídico, fiscal, auditoria e compliance — com arquitetura multi-modelo (Anthropic, OpenAI, Google) e integração nativa com Westlaw.</p>
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:clamp(1.8rem,3.5vw,3rem);line-height:1;letter-spacing:-.04em;text-transform:uppercase;margin:0 0 2rem;">
+      <span data-lang="pt">THOMSON REUTERS NA VANGUARDA: COCOUNSEL</span>
+      <span data-lang="es">THOMSON REUTERS A LA VANGUARDIA: COCOUNSEL</span>
+    </h2>
+    <p style="font-size:1rem;font-weight:300;line-height:1.7;color:rgba(255,255,255,.75);margin:0 0 2rem;">
+      <span data-lang="pt">Liderando a revolução da IA profissional para jurídico, fiscal, auditoria e compliance — com arquitetura multi-modelo (Anthropic, OpenAI, Google) e integração nativa com Westlaw.</span>
+      <span data-lang="es">Liderando la revolución de la IA profesional para legal, fiscal, auditoría y compliance — con arquitectura multi-modelo (Anthropic, OpenAI, Google) e integración nativa con Westlaw.</span>
+    </p>
     <div style="display:flex;flex-direction:column;gap:1rem;">
       <div style="display:flex;align-items:center;gap:.75rem;">
         <span style="color:#FF8000;font-size:1.2rem;">◆</span>
-        <span style="font-weight:700;font-size:1rem;">107 Países com adoção ativa</span>
+        <span style="font-weight:700;font-size:1rem;">
+          <span data-lang="pt">107 Países com adoção ativa</span>
+          <span data-lang="es">107 Países con adopción activa</span>
+        </span>
       </div>
       <div style="display:flex;align-items:center;gap:.75rem;">
         <span style="color:#FF8000;font-size:1.2rem;">◆</span>
-        <span style="font-weight:700;font-size:1rem;">1 Milhão+ de usuários ativos globalmente</span>
+        <span style="font-weight:700;font-size:1rem;">
+          <span data-lang="pt">1 Milhão+ de usuários ativos globalmente</span>
+          <span data-lang="es">1 Millón+ de usuarios activos globalmente</span>
+        </span>
       </div>
     </div>
   </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;background:#f3f3f3;">
-    <div style="padding:3rem;border-right:1px solid #e8e8e8;border-bottom:1px solid #e8e8e8;display:flex;flex-direction:column;justify-content:center;">
-      <span class="num" style="font-size:5rem;color:#FF8000;display:block;margin-bottom:.5rem;">65%</span>
-      <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:1.2rem;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 .75rem;">Eficiência em Compliance</h4>
-      <p style="font-size:.9rem;font-weight:300;color:#574235;margin:0;line-height:1.6;">Redução no tempo gasto em relatórios de compliance via ONESOURCE Sales and Use Tax AI.</p>
+  <div class="reveal-right" style="display:grid;grid-template-columns:1fr 1fr;background:#f3f3f3;">
+    <div class="stat-card" style="padding:3rem;border-right:1px solid #e8e8e8;border-bottom:1px solid #e8e8e8;display:flex;flex-direction:column;justify-content:center;">
+      <span class="num counter-num" data-target="65" data-suffix="%" style="font-size:5rem;color:#FF8000;display:block;margin-bottom:.5rem;">0%</span>
+      <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:1.2rem;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 .75rem;">
+        <span data-lang="pt">Eficiência em Compliance</span>
+        <span data-lang="es">Eficiencia en Compliance</span>
+      </h4>
+      <p style="font-size:.9rem;font-weight:300;color:#574235;margin:0;line-height:1.6;">
+        <span data-lang="pt">Redução no tempo gasto em relatórios via ONESOURCE Sales and Use Tax AI.</span>
+        <span data-lang="es">Reducción en el tiempo dedicado a informes vía ONESOURCE Sales and Use Tax AI.</span>
+      </p>
     </div>
-    <div style="padding:3rem;border-bottom:1px solid #e8e8e8;display:flex;flex-direction:column;justify-content:center;">
-      <span class="num" style="font-size:5rem;color:#346856;display:block;margin-bottom:.5rem;">75%</span>
-      <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:1.2rem;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 .75rem;">Menos Risco de Auditoria</h4>
-      <p style="font-size:.9rem;font-weight:300;color:#574235;margin:0;line-height:1.6;">Redução em exposição a auditorias relatada pelos primeiros clientes do ONESOURCE AI.</p>
+    <div class="stat-card" style="padding:3rem;border-bottom:1px solid #e8e8e8;display:flex;flex-direction:column;justify-content:center;">
+      <span class="num counter-num" data-target="75" data-suffix="%" style="font-size:5rem;color:#346856;display:block;margin-bottom:.5rem;">0%</span>
+      <h4 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:1.2rem;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 .75rem;">
+        <span data-lang="pt">Menos Risco de Auditoria</span>
+        <span data-lang="es">Menos Riesgo de Auditoría</span>
+      </h4>
+      <p style="font-size:.9rem;font-weight:300;color:#574235;margin:0;line-height:1.6;">
+        <span data-lang="pt">Redução em exposição relatada pelos primeiros clientes do ONESOURCE AI.</span>
+        <span data-lang="es">Reducción en exposición reportada por los primeros clientes de ONESOURCE AI.</span>
+      </p>
     </div>
     <div style="padding:3rem;grid-column:1/-1;">
-      <p style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#FF8000;margin:0 0 .5rem;">Visão Estratégica TR</p>
-      <p style="font-size:1rem;font-weight:300;line-height:1.7;color:#574235;margin:0;">"Compliance touchless by default, manual by exception" — não somos apenas uma solução de eficiência, somos uma <strong>reimaginação da função de compliance</strong>.</p>
+      <p style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#FF8000;margin:0 0 .5rem;">
+        <span data-lang="pt">Visão Estratégica TR</span>
+        <span data-lang="es">Visión Estratégica TR</span>
+      </p>
+      <p style="font-size:1rem;font-weight:300;line-height:1.7;color:#574235;margin:0;">
+        <span data-lang="pt">"Compliance touchless by default, manual by exception" — não somos apenas uma solução de eficiência, somos uma <strong>reimaginação da função de compliance</strong>.</span>
+        <span data-lang="es">"Compliance touchless by default, manual by exception" — no somos solo una solución de eficiencia, somos una <strong>reimaginación de la función de compliance</strong>.</span>
+      </p>
     </div>
   </div>
 </section>
 
 <!-- 06 -->
 <section style="margin-bottom:8rem;">
-  <div style="background:#1a1c1c;padding:4rem;position:relative;overflow:hidden;">
-    <span class="num" style="font-size:6rem;color:#FF8000;display:block;margin-bottom:1rem;">06</span>
-    <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:clamp(2rem,5vw,4rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;color:#fff;margin:0 0 2rem;">O RISCO QUE NINGUÉM<br/>ESTÁ FALANDO</h2>
-    <p style="font-size:1.2rem;font-weight:300;color:rgba(255,255,255,.65);line-height:1.7;max-width:700px;margin:0 0 3rem;">A fragmentação de dados é o novo "silenciador" do crescimento. Toda a promessa de IA em marketing depende de uma fundação de dados sólida — e essa fundação está rachada na maioria das organizações.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2rem;">
+  <div class="reveal-scale" style="background:#1a1c1c;padding:4rem;position:relative;overflow:hidden;">
+    <span class="num dark-num" style="font-size:6rem;color:#FF8000;display:block;margin-bottom:1rem;">06</span>
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:clamp(2rem,5vw,4rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;color:#fff;margin:0 0 2rem;">
+      <span data-lang="pt">O RISCO QUE NINGUÉM<br/>ESTÁ FALANDO</span>
+      <span data-lang="es">EL RIESGO QUE NADIE<br/>ESTÁ HABLANDO</span>
+    </h2>
+    <p style="font-size:1.2rem;font-weight:300;color:rgba(255,255,255,.65);line-height:1.7;max-width:700px;margin:0 0 3rem;">
+      <span data-lang="pt">A fragmentação de dados é o novo "silenciador" do crescimento. Toda a promessa de IA depende de uma fundação sólida — e essa fundação está rachada na maioria das organizações.</span>
+      <span data-lang="es">La fragmentación de datos es el nuevo "silenciador" del crecimiento. Toda la promesa de la IA depende de una base sólida — y esa base está agrietada en la mayoría de las organizaciones.</span>
+    </p>
+    <div class="stagger" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2rem;">
       <div>
-        <span class="num" style="font-size:3rem;color:#FF8000;display:block;">18%</span>
-        <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.35);">Citam dados incompletos como barreira principal</span>
+        <span class="num counter-num" data-target="18" data-suffix="%" style="font-size:3rem;color:#FF8000;display:block;">0%</span>
+        <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.35);">
+          <span data-lang="pt">Citam dados incompletos como barreira principal</span>
+          <span data-lang="es">Citan datos incompletos como barrera principal</span>
+        </span>
       </div>
       <div>
-        <span class="num" style="font-size:3rem;color:#FF8000;display:block;">94%</span>
-        <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.35);">Ainda não atingiram maturidade em gen AI</span>
+        <span class="num counter-num" data-target="94" data-suffix="%" style="font-size:3rem;color:#FF8000;display:block;">0%</span>
+        <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.35);">
+          <span data-lang="pt">Ainda não atingiram maturidade em gen AI</span>
+          <span data-lang="es">Todavía no alcanzaron madurez en gen AI</span>
+        </span>
       </div>
       <div>
-        <span class="num" style="font-size:3rem;color:#FF8000;display:block;">51%</span>
-        <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.35);">Já experimentaram impactos negativos do uso de IA</span>
+        <span class="num counter-num" data-target="51" data-suffix="%" style="font-size:3rem;color:#FF8000;display:block;">0%</span>
+        <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.35);">
+          <span data-lang="pt">Já experimentaram impactos negativos de IA</span>
+          <span data-lang="es">Ya experimentaron impactos negativos de IA</span>
+        </span>
       </div>
       <div>
-        <span class="num" style="font-size:3rem;color:#FF8000;display:block;">88%</span>
-        <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.35);">Usam IA, mas só 1 em 3 escala de forma enterprise-wide</span>
+        <span class="num counter-num" data-target="88" data-suffix="%" style="font-size:3rem;color:#FF8000;display:block;">0%</span>
+        <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.35);">
+          <span data-lang="pt">Usam IA, mas só 1 em 3 escala enterprise-wide</span>
+          <span data-lang="es">Usan IA, pero solo 1 de 3 escala enterprise-wide</span>
+        </span>
       </div>
     </div>
     <div style="margin-top:2.5rem;padding:1.5rem;border:1px solid rgba(255,133,0,.3);background:rgba(255,133,0,.05);max-width:700px;">
-      <p style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#FF8000;margin:0 0 .5rem;">Alerta Gartner 2026</p>
-      <p style="font-size:.95rem;color:rgba(255,255,255,.65);font-weight:300;line-height:1.6;margin:0;">Até 2026, 50% das organizações exigirão avaliações "sem IA" para detectar atrofia de pensamento crítico gerada pelo excesso de delegação para gen AI.</p>
+      <p style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#FF8000;margin:0 0 .5rem;">
+        <span data-lang="pt">Alerta Gartner 2026</span>
+        <span data-lang="es">Alerta Gartner 2026</span>
+      </p>
+      <p style="font-size:.95rem;color:rgba(255,255,255,.65);font-weight:300;line-height:1.6;margin:0;">
+        <span data-lang="pt">Até 2026, 50% das organizações exigirão avaliações "sem IA" para detectar atrofia de pensamento crítico gerada pelo excesso de delegação para gen AI.</span>
+        <span data-lang="es">Para 2026, el 50% de las organizaciones exigirán evaluaciones "sin IA" para detectar atrofia de pensamiento crítico generada por el exceso de delegación a gen AI.</span>
+      </p>
     </div>
   </div>
 </section>
 
 <!-- 07 -->
 <section style="margin-bottom:4rem;">
-  <div style="display:flex;align-items:baseline;gap:1rem;margin-bottom:4rem;">
-    <span class="num" style="font-size:6rem;color:#FF8000;opacity:.25;">07</span>
-    <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin:0;">INSIGHTS RÁPIDOS</h2>
+  <div class="reveal" style="display:flex;align-items:baseline;gap:1rem;margin-bottom:4rem;">
+    <span class="num sec-num" style="font-size:6rem;color:#FF8000;">07</span>
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin:0;">
+      <span data-lang="pt">INSIGHTS RÁPIDOS</span>
+      <span data-lang="es">INSIGHTS RÁPIDOS</span>
+    </h2>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;">
-    <div style="border-top:4px solid #FF8000;padding-top:1.5rem;">
+  <div class="stagger" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;">
+    <div class="insight-card" style="border-top:4px solid #FF8000;padding-top:1.5rem;">
       <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:1.3rem;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 1rem;">AEO</h3>
-      <p style="font-size:.95rem;font-weight:300;line-height:1.7;color:#574235;margin:0;">Answer Engine Optimization é o novo SEO. O sucesso não é mais medido por tráfego orgânico — mas por "brand citations" e "share of model" dentro das respostas geradas por IA. Estruture conteúdo em blocos com dados verificáveis.</p>
+      <p style="font-size:.95rem;font-weight:300;line-height:1.7;color:#574235;margin:0;">
+        <span data-lang="pt">Answer Engine Optimization é o novo SEO. Sucesso medido por "brand citations" e "share of model" dentro das respostas geradas por IA. Estruture conteúdo com dados verificáveis.</span>
+        <span data-lang="es">Answer Engine Optimization es el nuevo SEO. El éxito se mide por "brand citations" y "share of model" dentro de las respuestas generadas por IA. Estructurá el contenido con datos verificables.</span>
+      </p>
     </div>
-    <div style="border-top:4px solid #346856;padding-top:1.5rem;">
+    <div class="insight-card" style="border-top:4px solid #346856;padding-top:1.5rem;">
       <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:1.3rem;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 1rem;">Advocacy 2.0</h3>
-      <p style="font-size:.95rem;font-weight:300;line-height:1.7;color:#574235;margin:0;">Capacitar especialistas internos com ferramentas de IA para escalar sua presença no LinkedIn tornou-se uma das estratégias de demand gen com melhor ROI em Q2 2026. Voz humana autêntica como diferencial.</p>
+      <p style="font-size:.95rem;font-weight:300;line-height:1.7;color:#574235;margin:0;">
+        <span data-lang="pt">Capacitar especialistas internos para escalar presença no LinkedIn com IA: uma das estratégias com melhor ROI em Q2 2026. Voz humana autêntica como diferencial.</span>
+        <span data-lang="es">Capacitar a especialistas internos para escalar su presencia en LinkedIn con IA: una de las estrategias con mejor ROI en Q2 2026. La voz humana auténtica como diferencial.</span>
+      </p>
     </div>
-    <div style="border-top:4px solid #1a1c1c;padding-top:1.5rem;">
+    <div class="insight-card" style="border-top:4px solid #1a1c1c;padding-top:1.5rem;">
       <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:1.3rem;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 1rem;">Pipeline Velocity</h3>
-      <p style="font-size:.95rem;font-weight:300;line-height:1.7;color:#574235;margin:0;">MQL virou métrica secundária. As equipes mais avançadas monitoram pipeline velocity como indicador primário de saúde do demand gen. A Accenture reforça: empresas com IA embarcada crescem receita 15% a mais.</p>
+      <p style="font-size:.95rem;font-weight:300;line-height:1.7;color:#574235;margin:0;">
+        <span data-lang="pt">MQL virou métrica secundária. As equipes monitoram pipeline velocity como indicador primário. Accenture: empresas com IA embarcada crescem receita 15% a mais.</span>
+        <span data-lang="es">El MQL pasó a ser métrica secundaria. Los equipos monitorean pipeline velocity como indicador primario. Accenture: empresas con IA integrada crecen ingresos un 15% más.</span>
+      </p>
     </div>
-    <div style="border-top:4px solid #e8e8e8;padding-top:1.5rem;">
+    <div class="insight-card" style="border-top:4px solid #e8e8e8;padding-top:1.5rem;">
       <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:1.3rem;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 1rem;">Hybrid Model</h3>
-      <p style="font-size:.95rem;font-weight:300;line-height:1.7;color:#574235;margin:0;">Agentes de IA para pesquisa, qualificação e nurturing automatizado; vendedores humanos para customização, negociação e fechamento. Conteúdo modular e "agent-ready" para cada persona do comitê.</p>
+      <p style="font-size:.95rem;font-weight:300;line-height:1.7;color:#574235;margin:0;">
+        <span data-lang="pt">Agentes de IA para pesquisa, qualificação e nurturing; humanos para negociação e fechamento. Conteúdo modular "agent-ready" para cada persona do comitê.</span>
+        <span data-lang="es">Agentes de IA para investigación, calificación y nurturing; humanos para negociación y cierre. Contenido modular "agent-ready" para cada persona del comité.</span>
+      </p>
     </div>
   </div>
 </section>
@@ -268,28 +477,94 @@ h1,h2,h3,.headline{font-family:'Space Grotesk',sans-serif;}
 <!-- FOOTER -->
 <footer style="background:#2D5A4A;padding:4rem 3rem;">
   <div style="max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;">
-    <div>
+    <div class="reveal-left">
       <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem;color:#FF8000;margin-bottom:1.5rem;">Growth News</div>
-      <p style="font-size:.85rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.7;margin:0 0 2rem;">Curadoria estratégica de inteligência de mercado, tecnologia e tendências para o ecossistema B2B global. Edição Abril 2026 · Thomson Reuters.</p>
+      <p style="font-size:.85rem;font-weight:300;color:rgba(255,255,255,.55);line-height:1.7;margin:0 0 2rem;">
+        <span data-lang="pt">Curadoria estratégica de inteligência de mercado, tecnologia e tendências para o ecossistema B2B global. Edição Abril 2026 · Thomson Reuters.</span>
+        <span data-lang="es">Curación estratégica de inteligencia de mercado, tecnología y tendencias para el ecosistema B2B global. Edición Abril 2026 · Thomson Reuters.</span>
+      </p>
       <div>
-        <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:#FF8000;display:block;margin-bottom:.75rem;">Fontes desta Edição</span>
+        <span style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:#FF8000;display:block;margin-bottom:.75rem;">
+          <span data-lang="pt">Fontes desta Edição</span>
+          <span data-lang="es">Fuentes de esta Edición</span>
+        </span>
         <ul style="list-style:none;padding:0;margin:0;font-size:.8rem;color:rgba(255,255,255,.5);line-height:2;">
           <li>Demand Gen Report 2026 B2B Trends (300+ marketers)</li>
           <li>McKinsey State of Marketing Europe 2026</li>
           <li>Gartner Top 10 Strategic Predictions 2026</li>
           <li>Accenture Reinventing Enterprise Operations with Gen AI</li>
-          <li>Thomson Reuters CoCounsel 1M milestone (fev. 2026)</li>
+          <li>Thomson Reuters CoCounsel 1M milestone (feb. 2026)</li>
           <li>G2 Agentic AI Research 2026 · EY Agentic for Sales</li>
         </ul>
       </div>
     </div>
-    <div style="display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;height:100%;">
+    <div class="reveal-right" style="display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;height:100%;">
       <div style="text-align:right;font-size:.65rem;text-transform:uppercase;letter-spacing:.15em;color:rgba(255,255,255,.3);font-weight:700;">
-        © 2026 Thomson Reuters. All rights reserved.<br/>Growth Newsletter · The Digital Curator Edition.
+        <span data-lang="pt">© 2026 Thomson Reuters. Todos os direitos reservados.<br/>Growth Newsletter · The Digital Curator Edition.</span>
+        <span data-lang="es">© 2026 Thomson Reuters. Todos los derechos reservados.<br/>Growth Newsletter · The Digital Curator Edition.</span>
       </div>
     </div>
   </div>
 </footer>
 
+<script>
+// LANG SWITCHER
+let curLang = 'pt';
+function setLang(lang) {
+  curLang = lang;
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    el.style.display = el.dataset.lang === lang ? 'inline' : 'none';
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.textContent.toLowerCase().includes(lang));
+  });
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'es-AR';
+}
+setLang('pt');
+
+// INTERSECTION OBSERVER
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    el.classList.add('visible');
+    el.querySelectorAll('.counter-num').forEach(num => {
+      if (num.dataset.counted) return;
+      num.dataset.counted = true;
+      animateCounter(num);
+    });
+    io.unobserve(el);
+  });
+}, {threshold: 0.15});
+
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale,.stagger,.sec-num,.dark-num,.index-item,.border-reveal,.quote-reveal').forEach(el => io.observe(el));
+
+// STAGGER COUNTER OBSERVER
+document.querySelectorAll('.stagger').forEach(el => {
+  const cio = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    entry.target.querySelectorAll('.counter-num').forEach((num, i) => {
+      if (num.dataset.counted) return;
+      setTimeout(() => { num.dataset.counted = true; animateCounter(num); }, i * 120);
+    });
+    cio.unobserve(entry.target);
+  }, {threshold: 0.2});
+  cio.observe(el);
+});
+
+function animateCounter(num) {
+  const target = +num.dataset.target;
+  const suffix = num.dataset.suffix || '';
+  const dur = 1400;
+  const start = performance.now();
+  const step = (now) => {
+    const p = Math.min((now - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 4);
+    num.textContent = Math.round(ease * target) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+</script>
 </body>
 </html>
